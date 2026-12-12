@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "academic-report-generator"
+version = "0.1.0"
+description = "Renderer laporan akademik berbasis kontrak JSON"
+requires-python = ">=3.11"
+dependencies = [
+  "python-docx>=1.1,<2", "pydantic>=2.10,<3", "Pillow>=10,<14",
+  "citeproc-py==0.13.0", "citeproc-py-styles==0.2.0", "pypdf>=5,<7"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "jsonschema>=4.23,<5"]
+
+[project.scripts]
+academic-report = "academic_report.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+

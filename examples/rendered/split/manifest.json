@@ -1,0 +1,32 @@
+{
+  "stage": 1,
+  "draft": true,
+  "warnings": [
+    "Sumber python-docs: [perlu diverifikasi]",
+    "average-fixture: fixture pengujian, bukan hasil sandbox"
+  ],
+  "fields_updated": true,
+  "report_sha256": "e19802252a66dda790717adc33cb780b1e3e929e53e5cc5b76f831058a819dc8",
+  "files": [
+    {
+      "name": "pendahuluan.docx",
+      "sha256": "e978057338102bc76869e3d2421610b57e450da1c2e2f2ce20649d0170518ee8"
+    },
+    {
+      "name": "pendahuluan.pdf",
+      "sha256": "42af724609968dca63b14a114b97b339fc40414465405401e6813667ee8ee8fc"
+    },
+    {
+      "name": "praktikum.docx",
+      "sha256": "59a89f41ca55290fc78e6d7f85d2ef0c67ca0bac80182d55a64dbb7018847257"
+    },
+    {
+      "name": "praktikum.pdf",
+      "sha256": "c0095da9ec340868f38ab284ae2f1c09b0acc62e1d2547135cc4f0912d806224"
+    },
+    {
+      "name": "source\\rata_rata.py",
+      "sha256": "b8e79660e55cdb40d00bd5a170f01936606154eacc759a137e4ef8d6e964aa7a"
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "$defs": {
+    "Body": {
+      "additionalProperties": false,
+      "properties": {
+        "font_family": {
+          "default": "Times New Roman",
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Font Family",
+          "type": "string"
+        },
+        "font_size_pt": {
+          "default": 12,
+          "maximum": 18,
+          "minimum": 8,
+          "title": "Font Size Pt",
+          "type": "number"
+        },
+        "line_spacing": {
+          "default": 1.5,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Line Spacing",
+          "type": "number"
+        },
+        "alignment": {
+          "default": "justify",
+          "enum": [
+            "justify",
+            "left"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "first_line_indent_cm": {
+          "default": 1.25,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "First Line Indent Cm",
+          "type": "number"
+        },
+        "space_after_pt": {
+          "default": 0,
+          "maximum": 24,
+          "minimum": 0,
+          "title": "Space After Pt",
+          "type": "number"
+        }
+      },
+      "title": "Body",
+      "type": "object"
+    },
+    "Captions": {
+      "additionalProperties": false,
+      "properties": {
+        "numbering": {
+          "default": "continuous",
+          "enum": [
+            "continuous",
+            "chapter"
+          ],
+          "title": "Numbering",
+          "type": "string"
+        },
+        "figure_position": {
+          "default": "below",
+          "enum": [
+            "below",
+            "above"
+          ],
+          "title": "Figure Position",
+          "type": "string"
+        },
+        "table_position": {
+          "default": "above",
+          "enum": [
+            "above",
+            "below"
+          ],
+          "title": "Table Position",
+          "type": "string"
+        },
+        "require_text_reference": {
+          "default": true,
+          "title": "Require Text Reference",
+          "type": "boolean"
+        }
+      },
+      "title": "Captions",
+      "type": "object"
+    },
+    "CodeFormat": {
+      "additionalProperties": false,
+      "properties": {
+        "font_family": {
+          "default": "Courier New",
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Font Family",
+          "type": "string"
+        },
+        "font_size_pt": {
+          "default": 10,
+          "maximum": 14,
+          "minimum": 8,
+          "title": "Font Size Pt",
+          "type": "number"
+        },
+        "background": {
+          "default": "F2F2F2",
+          "pattern": "^[0-9A-Fa-f]{6}$",
+          "title": "Background",
+          "type": "string"
+        },
+        "line_spacing": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Line Spacing",
+          "type": "number"
+        }
+      },
+      "title": "CodeFormat",
+      "type": "object"
+    },
+    "FrontMatter": {
+      "additionalProperties": false,
+      "properties": {
+        "approval_sheet": {
+          "default": false,
+          "title": "Approval Sheet",
+          "type": "boolean"
+        },
+        "preface": {
+          "default": true,
+          "title": "Preface",
+          "type": "boolean"
+        },
+        "table_of_contents": {
+          "default": true,
+          "title": "Table Of Contents",
+          "type": "boolean"
+        },
+        "list_of_figures": {
+          "default": true,
+          "title": "List Of Figures",
+          "type": "boolean"
+        },
+        "list_of_tables": {
+          "default": true,
+          "title": "List Of Tables",
+          "type": "boolean"
+        }
+      },
+      "title": "FrontMatter",
+      "type": "object"
+    },
+    "Headings": {
+      "additionalProperties": false,
+      "properties": {
+        "uppercase": {
+          "default": true,
+          "title": "Uppercase",
+          "type": "boolean"
+        },
+        "bold": {
+          "default": true,
+          "title": "Bold",
+          "type": "boolean"
+        },
+        "chapter_alignment": {
+          "default": "center",
+          "enum": [
+            "center",
+            "left"
+          ],
+          "title": "Chapter Alignment",
+          "type": "string"
+        },
+        "page_break_before": {
+          "default": true,
+          "title": "Page Break Before",
+          "type": "boolean"
+        },
+        "max_depth": {
+          "default": 3,
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Max Depth",
+          "type": "integer"
+        }
+      },
+      "title": "Headings",
+      "type": "object"
+    },
+    "Margins": {
+      "additionalProperties": false,
+      "properties": {
+        "left": {
+          "default": 4,
+          "maximum": 7,
+          "minimum": 1,
+          "title": "Left",
+          "type": "number"
+        },
+        "top": {
+          "default": 3,
+          "maximum": 7,
+          "minimum": 1,
+          "title": "Top",
+          "type": "number"
+        },
+        "right": {
+          "default": 3,
+          "maximum": 7,
+          "minimum": 1,
+          "title": "Right",
+          "type": "number"
+        },
+        "bottom": {
+          "default": 3,
+          "maximum": 7,
+          "minimum": 1,
+          "title": "Bottom",
+          "type": "number"
+        }
+      },
+      "title": "Margins",
+      "type": "object"
+    },
+    "Page": {
+      "additionalProperties": false,
+      "properties": {
+        "size": {
+          "const": "A4",
+          "default": "A4",
+          "title": "Size",
+          "type": "string"
+        },
+        "margins_cm": {
+          "$ref": "#/$defs/Margins"
+        }
+      },
+      "title": "Page",
+      "type": "object"
+    },
+    "Pagination": {
+      "additionalProperties": false,
+      "properties": {
+        "front_format": {
+          "default": "lowerRoman",
+          "enum": [
+            "lowerRoman",
+            "decimal"
+          ],
+          "title": "Front Format",
+          "type": "string"
+        },
+        "body_format": {
+          "default": "decimal",
+          "enum": [
+            "decimal",
+            "lowerRoman"
+          ],
+          "title": "Body Format",
+          "type": "string"
+        },
+        "front_start": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Front Start",
+          "type": "integer"
+        },
+        "body_start": {
+          "default": 1,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Body Start",
+          "type": "integer"
+        },
+        "position": {
+          "default": "center",
+          "enum": [
+            "center",
+            "right"
+          ],
+          "title": "Position",
+          "type": "string"
+        }
+      },
+      "title": "Pagination",
+      "type": "object"
+    },
+    "Structure": {
+      "additionalProperties": false,
+      "properties": {
+        "practicum": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Practicum",
+          "type": "array"
+        },
+        "default": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "Default"
+        }
+      },
+      "title": "Structure",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "default": "academic-id-default",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "name": {
+      "default": "Format Akademik Umum",
+      "maxLength": 100000,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "page": {
+      "$ref": "#/$defs/Page"
+    },
+    "body": {
+      "$ref": "#/$defs/Body"
+    },
+    "headings": {
+      "$ref": "#/$defs/Headings"
+    },
+    "pagination": {
+      "$ref": "#/$defs/Pagination"
+    },
+    "captions": {
+      "$ref": "#/$defs/Captions"
+    },
+    "code": {
+      "$ref": "#/$defs/CodeFormat"
+    },
+    "front_matter": {
+      "$ref": "#/$defs/FrontMatter"
+    },
+    "structure": {
+      "$ref": "#/$defs/Structure"
+    }
+  },
+  "title": "Preset",
+  "type": "object"
+}

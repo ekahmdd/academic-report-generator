@@ -1,0 +1,1134 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "media_type": {
+          "enum": [
+            "image/png",
+            "image/jpeg"
+          ],
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "path",
+        "media_type",
+        "sha256"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Author": {
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Family"
+        },
+        "given": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Given"
+        },
+        "literal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Literal"
+        }
+      },
+      "title": "Author",
+      "type": "object"
+    },
+    "CitationInline": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "citation",
+          "default": "citation",
+          "title": "Type",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source_ids"
+      ],
+      "title": "CitationInline",
+      "type": "object"
+    },
+    "CodeBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "type": {
+          "const": "code",
+          "default": "code",
+          "title": "Type",
+          "type": "string"
+        },
+        "language": {
+          "default": "python",
+          "enum": [
+            "python",
+            "text"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "filename": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$",
+          "title": "Filename",
+          "type": "string"
+        },
+        "code": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "filename",
+        "code"
+      ],
+      "title": "CodeBlock",
+      "type": "object"
+    },
+    "CrossReference": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "cross_reference",
+          "default": "cross_reference",
+          "title": "Type",
+          "type": "string"
+        },
+        "target_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Target Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_id"
+      ],
+      "title": "CrossReference",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "locator": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "excerpt": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Excerpt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source_id",
+        "locator",
+        "excerpt"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ExecutionOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "type": {
+          "const": "execution_output",
+          "default": "execution_output",
+          "title": "Type",
+          "type": "string"
+        },
+        "execution_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Execution Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "execution_id"
+      ],
+      "title": "ExecutionOutput",
+      "type": "object"
+    },
+    "ExecutionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "code_block_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Code Block Id",
+          "type": "string"
+        },
+        "code_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Code Sha256",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "fixture",
+            "sandbox"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "error",
+            "timeout"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "exit_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exit Code"
+        },
+        "stdout": {
+          "title": "Stdout",
+          "type": "string"
+        },
+        "stderr": {
+          "title": "Stderr",
+          "type": "string"
+        },
+        "stdin": {
+          "default": "",
+          "title": "Stdin",
+          "type": "string"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "image_digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Digest"
+        }
+      },
+      "required": [
+        "id",
+        "code_block_id",
+        "code_sha256",
+        "kind",
+        "status",
+        "exit_code",
+        "stdout",
+        "stderr",
+        "duration_ms"
+      ],
+      "title": "ExecutionRecord",
+      "type": "object"
+    },
+    "Figure": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "type": {
+          "const": "figure",
+          "default": "figure",
+          "title": "Type",
+          "type": "string"
+        },
+        "asset_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "caption": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Caption",
+          "type": "string"
+        },
+        "alt_text": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Alt Text",
+          "type": "string"
+        },
+        "width_cm": {
+          "default": 12,
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "Width Cm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "asset_id",
+        "caption",
+        "alt_text"
+      ],
+      "title": "Figure",
+      "type": "object"
+    },
+    "ListBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "type": {
+          "const": "list",
+          "default": "list",
+          "title": "Type",
+          "type": "string"
+        },
+        "ordered": {
+          "default": false,
+          "title": "Ordered",
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "items"
+      ],
+      "title": "ListBlock",
+      "type": "object"
+    },
+    "Metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "report_type": {
+          "default": "practicum",
+          "enum": [
+            "practicum",
+            "assignment",
+            "paper",
+            "project"
+          ],
+          "title": "Report Type",
+          "type": "string"
+        },
+        "course": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Course",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "author_name": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Author Name",
+          "type": "string"
+        },
+        "student_id": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Student Id",
+          "type": "string"
+        },
+        "lecturer": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Lecturer",
+          "type": "string"
+        },
+        "study_program": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Study Program",
+          "type": "string"
+        },
+        "faculty": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Faculty",
+          "type": "string"
+        },
+        "university": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "University",
+          "type": "string"
+        },
+        "year": {
+          "maximum": 2200,
+          "minimum": 1900,
+          "title": "Year",
+          "type": "integer"
+        },
+        "logo_asset_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logo Asset Id"
+        }
+      },
+      "required": [
+        "course",
+        "title",
+        "author_name",
+        "student_id",
+        "lecturer",
+        "study_program",
+        "faculty",
+        "university",
+        "year"
+      ],
+      "title": "Metadata",
+      "type": "object"
+    },
+    "Options": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "default": "id",
+          "enum": [
+            "id",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "citation_style": {
+          "default": "APA",
+          "enum": [
+            "APA",
+            "IEEE"
+          ],
+          "title": "Citation Style",
+          "type": "string"
+        },
+        "length": {
+          "default": "standard",
+          "enum": [
+            "brief",
+            "standard",
+            "complete"
+          ],
+          "title": "Length",
+          "type": "string"
+        },
+        "split_mode": {
+          "default": "single",
+          "enum": [
+            "single",
+            "intro_practicum"
+          ],
+          "title": "Split Mode",
+          "type": "string"
+        },
+        "screenshot_placeholders": {
+          "default": true,
+          "title": "Screenshot Placeholders",
+          "type": "boolean"
+        },
+        "include_source_code": {
+          "default": false,
+          "title": "Include Source Code",
+          "type": "boolean"
+        }
+      },
+      "title": "Options",
+      "type": "object"
+    },
+    "Paragraph": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "type": {
+          "const": "paragraph",
+          "default": "paragraph",
+          "title": "Type",
+          "type": "string"
+        },
+        "inlines": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "citation": "#/$defs/CitationInline",
+                "cross_reference": "#/$defs/CrossReference",
+                "text": "#/$defs/TextInline"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/TextInline"
+              },
+              {
+                "$ref": "#/$defs/CitationInline"
+              },
+              {
+                "$ref": "#/$defs/CrossReference"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Inlines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "inlines"
+      ],
+      "title": "Paragraph",
+      "type": "object"
+    },
+    "Placeholder": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "type": {
+          "const": "placeholder",
+          "default": "placeholder",
+          "title": "Type",
+          "type": "string"
+        },
+        "kind": {
+          "default": "screenshot",
+          "enum": [
+            "screenshot",
+            "text"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "instructions": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Instructions",
+          "type": "string"
+        },
+        "caption": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Caption",
+          "type": "string"
+        },
+        "height_cm": {
+          "default": 4,
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Height Cm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "instructions",
+        "caption"
+      ],
+      "title": "Placeholder",
+      "type": "object"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "introduction",
+            "theory",
+            "methodology",
+            "practicum",
+            "results_discussion",
+            "conclusion",
+            "appendices",
+            "subsection"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "blocks": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "code": "#/$defs/CodeBlock",
+                "execution_output": "#/$defs/ExecutionOutput",
+                "figure": "#/$defs/Figure",
+                "list": "#/$defs/ListBlock",
+                "paragraph": "#/$defs/Paragraph",
+                "placeholder": "#/$defs/Placeholder",
+                "table": "#/$defs/Table"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Paragraph"
+              },
+              {
+                "$ref": "#/$defs/ListBlock"
+              },
+              {
+                "$ref": "#/$defs/CodeBlock"
+              },
+              {
+                "$ref": "#/$defs/ExecutionOutput"
+              },
+              {
+                "$ref": "#/$defs/Figure"
+              },
+              {
+                "$ref": "#/$defs/Table"
+              },
+              {
+                "$ref": "#/$defs/Placeholder"
+              }
+            ]
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "children": {
+          "items": {
+            "$ref": "#/$defs/Section"
+          },
+          "title": "Children",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "title"
+      ],
+      "title": "Section",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "book",
+            "article-journal",
+            "webpage",
+            "report"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "authors": {
+          "items": {
+            "$ref": "#/$defs/Author"
+          },
+          "minItems": 1,
+          "title": "Authors",
+          "type": "array"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "maximum": 2200,
+              "minimum": 1000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        },
+        "publisher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publisher"
+        },
+        "container_title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Container Title"
+        },
+        "volume": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Volume"
+        },
+        "issue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issue"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "verification": {
+          "default": "needs_verification",
+          "enum": [
+            "verified",
+            "needs_verification",
+            "rejected"
+          ],
+          "title": "Verification",
+          "type": "string"
+        },
+        "verification_note": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Verification Note",
+          "type": "string"
+        },
+        "verified_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified At"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "authors",
+        "verification_note"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Table": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "type": {
+          "const": "table",
+          "default": "table",
+          "title": "Type",
+          "type": "string"
+        },
+        "caption": {
+          "maxLength": 100000,
+          "minLength": 1,
+          "title": "Caption",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "maxItems": 10000,
+          "minItems": 1,
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "caption",
+        "columns",
+        "rows"
+      ],
+      "title": "Table",
+      "type": "object"
+    },
+    "TextInline": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "text",
+          "default": "text",
+          "title": "Type",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "bold": {
+          "default": false,
+          "title": "Bold",
+          "type": "boolean"
+        },
+        "italic": {
+          "default": false,
+          "title": "Italic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "TextInline",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/Metadata"
+    },
+    "options": {
+      "$ref": "#/$defs/Options"
+    },
+    "preset_ref": {
+      "default": "academic-id-default@1",
+      "maxLength": 100000,
+      "minLength": 1,
+      "title": "Preset Ref",
+      "type": "string"
+    },
+    "outline_revision": {
+      "minimum": 1,
+      "title": "Outline Revision",
+      "type": "integer"
+    },
+    "preface": {
+      "default": "",
+      "title": "Preface",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/Section"
+      },
+      "minItems": 1,
+      "title": "Sections",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/Asset"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "execution_records": {
+      "items": {
+        "$ref": "#/$defs/ExecutionRecord"
+      },
+      "title": "Execution Records",
+      "type": "array"
+    }
+  },
+  "required": [
+    "project_id",
+    "metadata",
+    "outline_revision",
+    "sections"
+  ],
+  "title": "Report",
+  "type": "object"
+}

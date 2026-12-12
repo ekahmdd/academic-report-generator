@@ -1,0 +1,24 @@
+{
+  "stage": 1,
+  "draft": true,
+  "warnings": [
+    "Sumber python-docs: [perlu diverifikasi]",
+    "average-fixture: fixture pengujian, bukan hasil sandbox"
+  ],
+  "fields_updated": true,
+  "report_sha256": "64b90f969b53c172b0e4575f5b98001fddd5110ce8a4e4a1607cce3dadcd9b09",
+  "files": [
+    {
+      "name": "laporan.docx",
+      "sha256": "8863b69cee9db5bdf02545fcc1e5c7a20866ab02e0754e4dffdab7a91ce69807"
+    },
+    {
+      "name": "laporan.pdf",
+      "sha256": "d62b93002ca11dceb628a75c856938bcea8eedf0da97aace2e4165b374554329"
+    },
+    {
+      "name": "source\\rata_rata.py",
+      "sha256": "b8e79660e55cdb40d00bd5a170f01936606154eacc759a137e4ef8d6e964aa7a"
+    }
+  ]
+}

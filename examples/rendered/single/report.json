@@ -1,0 +1,381 @@
+{
+  "schema_version": "1.0",
+  "project_id": "demo-rata-rata",
+  "metadata": {
+    "report_type": "practicum",
+    "course": "Dasar Pemrograman",
+    "title": "Menghitung Rata-Rata dengan Python",
+    "author_name": "Mahasiswa Contoh",
+    "student_id": "0000000000",
+    "lecturer": "Dosen Contoh",
+    "study_program": "Program Studi Informatika",
+    "faculty": "Fakultas Contoh",
+    "university": "Institusi Contoh",
+    "year": 2026,
+    "logo_asset_id": null
+  },
+  "options": {
+    "language": "id",
+    "citation_style": "APA",
+    "length": "standard",
+    "split_mode": "single",
+    "screenshot_placeholders": true,
+    "include_source_code": true
+  },
+  "preset_ref": "academic-id-default@1",
+  "outline_revision": 1,
+  "preface": "Dokumen ini merupakan contoh orisinal untuk menguji penyusunan laporan. Identitas institusi dan penyusun adalah isian contoh. Nilai yang digunakan merupakan data sampel, bukan hasil pengukuran atau eksperimen mahasiswa.",
+  "sections": [
+    {
+      "id": "intro",
+      "role": "introduction",
+      "title": "Pendahuluan",
+      "blocks": [],
+      "children": [
+        {
+          "id": "background",
+          "role": "subsection",
+          "title": "Latar Belakang",
+          "blocks": [
+            {
+              "id": "p-background",
+              "evidence_refs": [],
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "Pengolahan sekumpulan nilai merupakan latihan dasar pemrograman. Perhitungan rata-rata digunakan dalam contoh ini untuk mempelajari daftar, penjumlahan, dan pembagian secara bertahap.",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "problem",
+          "role": "subsection",
+          "title": "Rumusan Masalah",
+          "blocks": [
+            {
+              "id": "p-problem",
+              "evidence_refs": [],
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "Bagaimana menyusun program untuk menghitung rata-rata tiga nilai dan menjelaskan hubungan antara input, proses, serta outputnya?",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "purpose",
+          "role": "subsection",
+          "title": "Tujuan dan Manfaat",
+          "blocks": [
+            {
+              "id": "p-purpose",
+              "evidence_refs": [],
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "Latihan bertujuan memahami alur perhitungan dan menyajikan kode secara terbaca. Contoh juga memperlihatkan cara membedakan data sampel, hasil eksekusi nyata, dan fixture pengujian renderer.",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "role": "practicum",
+      "title": "Praktikum",
+      "blocks": [],
+      "children": [
+        {
+          "id": "question",
+          "role": "subsection",
+          "title": "Soal dan Data",
+          "blocks": [
+            {
+              "id": "p-question",
+              "evidence_refs": [],
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "Susun program Python yang menghitung rata-rata nilai 70, 80, dan 90. Ketiga nilai ditetapkan sebagai data sampel untuk contoh ini.",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "id": "p-table-ref",
+              "evidence_refs": [],
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "Data contoh disajikan pada ",
+                  "bold": false,
+                  "italic": false
+                },
+                {
+                  "type": "cross_reference",
+                  "target_id": "sample-table"
+                },
+                {
+                  "type": "text",
+                  "text": ".",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "id": "sample-table",
+              "evidence_refs": [],
+              "type": "table",
+              "caption": "Nilai sampel untuk pengujian",
+              "columns": [
+                "Urutan",
+                "Nilai"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "70"
+                ],
+                [
+                  "2",
+                  "80"
+                ],
+                [
+                  "3",
+                  "90"
+                ]
+              ]
+            },
+            {
+              "id": "p-figure-ref",
+              "evidence_refs": [],
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "Perbandingan nilai sampel divisualisasikan pada ",
+                  "bold": false,
+                  "italic": false
+                },
+                {
+                  "type": "cross_reference",
+                  "target_id": "sample-figure"
+                },
+                {
+                  "type": "text",
+                  "text": ".",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "id": "sample-figure",
+              "evidence_refs": [],
+              "type": "figure",
+              "asset_id": "sample-image",
+              "caption": "Visualisasi data sampel, bukan hasil eksperimen",
+              "alt_text": "Tiga batang menunjukkan nilai 70, 80, dan 90.",
+              "width_cm": 12.0
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "implementation",
+          "role": "subsection",
+          "title": "Kode Program",
+          "blocks": [
+            {
+              "id": "p-citation",
+              "evidence_refs": [],
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "Dokumentasi fungsi bawaan Python dicantumkan sebagai bahan rujukan untuk ditinjau kembali ",
+                  "bold": false,
+                  "italic": false
+                },
+                {
+                  "type": "citation",
+                  "source_ids": [
+                    "python-docs"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": ".",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "id": "average-code",
+              "evidence_refs": [],
+              "type": "code",
+              "language": "python",
+              "filename": "rata_rata.py",
+              "code": "nilai = [70, 80, 90]\nrata_rata = sum(nilai) / len(nilai)\nprint(rata_rata)\n"
+            }
+          ],
+          "children": []
+        },
+        {
+          "id": "result",
+          "role": "subsection",
+          "title": "Output dan Pembahasan",
+          "blocks": [
+            {
+              "id": "average-output",
+              "evidence_refs": [
+                "average-fixture"
+              ],
+              "type": "execution_output",
+              "execution_id": "average-fixture"
+            },
+            {
+              "id": "p-explanation",
+              "evidence_refs": [],
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "Jumlah data sampel adalah 240 dan banyaknya data adalah tiga. Secara aritmetis, hasil pembagiannya adalah 80. Nilai output di atas adalah fixture untuk pengujian tata letak; renderer tahap pertama tidak menjalankan kode.",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "id": "p-placeholder-ref",
+              "evidence_refs": [],
+              "type": "paragraph",
+              "inlines": [
+                {
+                  "type": "text",
+                  "text": "Setelah program dijalankan dan diperiksa, pengguna dapat menempatkan bukti tangkapan layar pada ",
+                  "bold": false,
+                  "italic": false
+                },
+                {
+                  "type": "cross_reference",
+                  "target_id": "output-screen"
+                },
+                {
+                  "type": "text",
+                  "text": ".",
+                  "bold": false,
+                  "italic": false
+                }
+              ]
+            },
+            {
+              "id": "output-screen",
+              "evidence_refs": [],
+              "type": "placeholder",
+              "kind": "screenshot",
+              "instructions": "Tempel tangkapan layar eksekusi yang benar-benar dilakukan.",
+              "caption": "Ruang untuk bukti eksekusi pengguna",
+              "height_cm": 3.0
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "role": "conclusion",
+      "title": "Kesimpulan",
+      "blocks": [
+        {
+          "id": "p-conclusion",
+          "evidence_refs": [],
+          "type": "paragraph",
+          "inlines": [
+            {
+              "type": "text",
+              "text": "Contoh memperlihatkan struktur program perhitungan rata-rata dan hubungan data sampel dengan hasil aritmetis. Keberhasilan eksekusi belum dapat disimpulkan dari fixture renderer. Kode perlu dijalankan melalui sandbox pada tahap pipeline, lalu hasilnya ditinjau pengguna sebelum laporan dikumpulkan.",
+              "bold": false,
+              "italic": false
+            }
+          ]
+        }
+      ],
+      "children": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "python-docs",
+      "type": "webpage",
+      "title": "Built-in Functions",
+      "authors": [
+        {
+          "family": null,
+          "given": null,
+          "literal": "Python Software Foundation"
+        }
+      ],
+      "year": null,
+      "publisher": null,
+      "container_title": null,
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "doi": null,
+      "url": "https://docs.python.org/3/library/functions.html",
+      "verification": "needs_verification",
+      "verification_note": "Fixture sumber; halaman belum diverifikasi oleh pipeline tahap pertama.",
+      "verified_at": null
+    }
+  ],
+  "assets": [
+    {
+      "id": "sample-image",
+      "path": "sample-data.png",
+      "media_type": "image/png",
+      "sha256": "708117445de98d6e7510f648e429eed8e19de2167e36006accfff79459985121"
+    }
+  ],
+  "evidence": [],
+  "execution_records": [
+    {
+      "id": "average-fixture",
+      "code_block_id": "average-code",
+      "code_sha256": "cee05414aca7da1aa270dd21a73683dc47d84218a973b7158f744301888728d1",
+      "kind": "fixture",
+      "status": "success",
+      "exit_code": 0,
+      "stdout": "80.0\n",
+      "stderr": "",
+      "stdin": "",
+      "duration_ms": 0,
+      "image_digest": null
+    }
+  ]
+}
