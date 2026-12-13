@@ -9,3 +9,7 @@ __pycache__
 .pytest_cache
 examples/rendered
 fonts
+**/node_modules
+**/dist
+**/test-results
+**/playwright-report

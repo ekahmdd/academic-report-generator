@@ -180,10 +180,12 @@ class Pipeline:
             if current["action"] == "export":
                 destination = self.directory(pid) / "exports" / jid
                 self.export(pid, destination)
+                if (destination / "source").is_dir():
+                    shutil.make_archive(str(destination / "source"), "zip", destination / "source")
                 def finish_export(p):
                     self.active(p, jid)
                     p["state"] = "completed"
-                    p["jobs"][jid].update(status="completed", finished_at=now(), files=[f.name for f in destination.iterdir() if f.suffix in (".pdf", ".docx")])
+                    p["jobs"][jid].update(status="completed", finished_at=now(), files=[f.name for f in destination.iterdir() if f.suffix in (".pdf", ".docx", ".zip")])
                 return self.store.mutate(pid, finish_export)
             if current["action"] == "plan":
                 preset = Preset.model_validate(project["preset"])

@@ -1,8 +1,10 @@
-# Automated Academic Report Generator — Tahap 2
+# Automated Academic Report Generator — Tahap 3
 
-Renderer DOCX/PDF dilengkapi pipeline terstruktur, API FastAPI, antrean Redis/RQ, penyimpanan PostgreSQL, pemeriksaan antivirus, dan runner Python dalam container. Outline harus disetujui sebelum penulisan. Antarmuka web adalah tahap berikutnya.
+Renderer DOCX/PDF dilengkapi pipeline terstruktur, API FastAPI, antrean Redis/RQ, penyimpanan PostgreSQL, pemeriksaan antivirus, dan runner Python dalam container. Antarmuka React berbahasa Indonesia menyediakan form bertahap, editor outline, pratinjau isi/PDF, dan unduhan. Outline harus disetujui sebelum penulisan.
 
 Mulai dari [panduan tahap 2](docs/STAGE2.md). Mode demo memakai fixture yang diberi label; mode live memerlukan konfigurasi API LLM. Hasil laporan selalu draf yang wajib ditinjau.
+
+Untuk UI, baca [panduan tahap 3](docs/STAGE3.md). `docker compose up --build -d` menyediakan web pada `http://localhost:8080` setelah konfigurasi layanan dilengkapi.
 
 ## Contoh keluaran
 
