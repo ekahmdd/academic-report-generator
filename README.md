@@ -1,6 +1,8 @@
-# Automated Academic Report Generator — Tahap 1
+# Automated Academic Report Generator — Tahap 2
 
-Renderer lokal yang mengubah JSON terstruktur menjadi DOCX dan PDF. Tahap ini **tidak memakai LLM, tidak menjalankan kode, dan belum menyediakan antarmuka web**. Fixture output selalu diberi label agar tidak dianggap sebagai hasil eksperimen.
+Renderer DOCX/PDF dilengkapi pipeline terstruktur, API FastAPI, antrean Redis/RQ, penyimpanan PostgreSQL, pemeriksaan antivirus, dan runner Python dalam container. Outline harus disetujui sebelum penulisan. Antarmuka web adalah tahap berikutnya.
+
+Mulai dari [panduan tahap 2](docs/STAGE2.md). Mode demo memakai fixture yang diberi label; mode live memerlukan konfigurasi API LLM. Hasil laporan selalu draf yang wajib ditinjau.
 
 ## Contoh keluaran
 

@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "project_id": "project-16816010f9b04fb4b1378d8d713d8ce4",
+  "metadata": {
+    "report_type": "practicum",
+    "course": "Dasar Pemrograman",
+    "title": "Demo Pipeline Laporan Akademik",
+    "author_name": "Mahasiswa Contoh",
+    "student_id": "0000000000",
+    "lecturer": "Dosen Contoh",
+    "study_program": "Informatika",
+    "faculty": "Fakultas Contoh",
+    "university": "Institusi Contoh",
+    "year": 2026,
+    "logo_asset_id": null
+  },
+  "options": {
+    "language": "id",
+    "citation_style": "APA",
+    "length": "standard",
+    "split_mode": "single",
+    "screenshot_placeholders": true,
+    "include_source_code": false
+  },
+  "preset_ref": "academic-id-default@1",
+  "outline_revision": 1,
+  "preface": "Draf disusun dari materi unggahan. Pengguna wajib memeriksa sumber, penjelasan, dan hasil sebelum pengumpulan. Provider penulisan: DEMO FIXTURE.",
+  "sections": [
+    {
+      "id": "section-introduction",
+      "role": "introduction",
+      "title": "Pendahuluan",
+      "blocks": [
+        {
+          "id": "paragraph-1046eba09806-1",
+          "evidence_refs": [
+            "e-material-b25648d6dbdd49b4-1"
+          ],
+          "type": "paragraph",
+          "inlines": [
+            {
+              "type": "text",
+              "text": "[DEMO FIXTURE] Bagian ini menggunakan materi unggahan sebagai bahan tinjauan. Isi perlu dikembangkan dan diverifikasi pengguna.",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "type": "text",
+              "text": " [perlu diverifikasi] Provider fixture; bukan penulisan oleh LLM nyata.",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "type": "citation",
+              "source_ids": [
+                "material-b25648d6dbdd49b4"
+              ]
+            }
+          ]
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "section-practicum",
+      "role": "practicum",
+      "title": "Praktikum",
+      "blocks": [
+        {
+          "id": "paragraph-3b7cbc7ccac4-1",
+          "evidence_refs": [
+            "e-material-b25648d6dbdd49b4-1"
+          ],
+          "type": "paragraph",
+          "inlines": [
+            {
+              "type": "text",
+              "text": "[DEMO FIXTURE] Bagian ini menggunakan materi unggahan sebagai bahan tinjauan. Isi perlu dikembangkan dan diverifikasi pengguna.",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "type": "text",
+              "text": " [perlu diverifikasi] Provider fixture; bukan penulisan oleh LLM nyata.",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "type": "citation",
+              "source_ids": [
+                "material-b25648d6dbdd49b4"
+              ]
+            }
+          ]
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "section-conclusion",
+      "role": "conclusion",
+      "title": "Kesimpulan",
+      "blocks": [
+        {
+          "id": "paragraph-21506f1c24a3-1",
+          "evidence_refs": [
+            "e-material-b25648d6dbdd49b4-1"
+          ],
+          "type": "paragraph",
+          "inlines": [
+            {
+              "type": "text",
+              "text": "[DEMO FIXTURE] Bagian ini menggunakan materi unggahan sebagai bahan tinjauan. Isi perlu dikembangkan dan diverifikasi pengguna.",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "type": "text",
+              "text": " [perlu diverifikasi] Provider fixture; bukan penulisan oleh LLM nyata.",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "type": "text",
+              "text": " ",
+              "bold": false,
+              "italic": false
+            },
+            {
+              "type": "citation",
+              "source_ids": [
+                "material-b25648d6dbdd49b4"
+              ]
+            }
+          ]
+        }
+      ],
+      "children": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "material-b25648d6dbdd49b4",
+      "type": "report",
+      "title": "materi-demo.txt",
+      "authors": [
+        {
+          "family": null,
+          "given": null,
+          "literal": "Materi unggahan; penulis belum diidentifikasi"
+        }
+      ],
+      "year": null,
+      "publisher": null,
+      "container_title": null,
+      "volume": null,
+      "issue": null,
+      "page": null,
+      "doi": null,
+      "url": null,
+      "verification": "needs_verification",
+      "verification_note": "Berkas tersedia dengan SHA-256 0a7b0827876393b21e4ea7a344259caab1a5c7ebc74036fe72ca561419d82101; metadata bibliografi perlu diperiksa.",
+      "verified_at": null
+    }
+  ],
+  "assets": [],
+  "evidence": [
+    {
+      "id": "e-material-b25648d6dbdd49b4-1",
+      "source_id": "material-b25648d6dbdd49b4",
+      "locator": "karakter 1-133",
+      "excerpt": "Soal: Jelaskan input, proses, dan keluaran perhitungan rata-rata. Data sampel: 70, 80, 90. Tidak ada hasil eksperimen yang diberikan."
+    }
+  ],
+  "execution_records": []
+}

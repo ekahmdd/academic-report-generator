@@ -1,0 +1,35 @@
+{
+  "topic": "Demo Pipeline Laporan Akademik",
+  "questions": [
+    "Bagaimana input, proses, dan hasil program dijelaskan?"
+  ],
+  "sections": [
+    {
+      "id": "section-introduction",
+      "role": "introduction",
+      "title": "Pendahuluan",
+      "evidence_ids": [
+        "e-material-b25648d6dbdd49b4-1"
+      ]
+    },
+    {
+      "id": "section-practicum",
+      "role": "practicum",
+      "title": "Praktikum",
+      "evidence_ids": [
+        "e-material-b25648d6dbdd49b4-1"
+      ]
+    },
+    {
+      "id": "section-conclusion",
+      "role": "conclusion",
+      "title": "Kesimpulan",
+      "evidence_ids": [
+        "e-material-b25648d6dbdd49b4-1"
+      ]
+    }
+  ],
+  "missing_information": [
+    "Draf ini menggunakan provider fixture, bukan LLM nyata."
+  ]
+}

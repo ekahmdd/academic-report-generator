@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+work
+data
+hasil
+.venv
+__pycache__
+.pytest_cache
+examples/rendered
+fonts
