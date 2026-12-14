@@ -23,6 +23,7 @@ services:
     depends_on:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
+      antivirus: {condition: service_healthy}
   worker:
     build:
       context: .
@@ -37,6 +38,7 @@ services:
     depends_on:
       db: {condition: service_healthy}
       redis: {condition: service_healthy}
+      antivirus: {condition: service_healthy}
   runner:
     build:
       context: .

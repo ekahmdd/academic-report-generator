@@ -49,3 +49,11 @@ def test_http_error_never_leaks_provider_response():
     with pytest.raises(PipelineError) as error:
         OpenAIProvider("test-key", "test-model", client).generate("plan", {}, Outline)
     assert "sensitive" not in str(error.value)
+
+
+def test_credit_error_is_actionable_without_leaking_provider_message():
+    client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(429, json={
+        "error": {"type": "insufficient_quota", "code": "credit_balance_exhausted", "message": "private provider details"}})))
+    with pytest.raises(PipelineError, match="Kredit OpenAI API") as error:
+        OpenAIProvider("test-key", "test-model", client).generate("plan", {}, Outline)
+    assert "private" not in str(error.value)

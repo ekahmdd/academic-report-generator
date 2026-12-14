@@ -52,6 +52,15 @@ class OpenAIProvider:
             response = client.post("https://api.openai.com/v1/chat/completions", json=body,
                                    headers={"Authorization": "Bearer " + self.key})
             if response.status_code >= 400:
+                try:
+                    error = response.json().get("error", {})
+                    quota_error = isinstance(error, dict) and (
+                        error.get("code") in ("insufficient_quota", "credit_balance_exhausted")
+                        or error.get("type") == "insufficient_quota")
+                except (ValueError, AttributeError):
+                    quota_error = False
+                if response.status_code == 429 and quota_error:
+                    raise PipelineError("Kredit OpenAI API tidak tersedia atau kuota habis. Periksa billing proyek OpenAI sebelum mencoba kembali.")
                 raise PipelineError(f"API LLM gagal (HTTP {response.status_code}); isi respons tidak dicatat")
             data = response.json()
             choice = data["choices"][0]

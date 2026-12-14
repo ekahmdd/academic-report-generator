@@ -6,6 +6,8 @@ Mulai dari [panduan tahap 2](docs/STAGE2.md). Mode demo memakai fixture yang dib
 
 Untuk UI, baca [panduan tahap 3](docs/STAGE3.md). `docker compose up --build -d` menyediakan web pada `http://localhost:8080` setelah konfigurasi layanan dilengkapi.
 
+Untuk penyiapan Windows, gunakan [panduan lokal](docs/LOCAL_SETUP.md) dan skrip PowerShell yang disediakan. Pengujian stack lokal mencakup antivirus, runner, font, antrean ekspor, dan PDF nyata dengan prosa simulasi.
+
 ## Contoh keluaran
 
 - [Laporan lengkap — PDF](examples/rendered/single/laporan.pdf) dan [DOCX](examples/rendered/single/laporan.docx)
