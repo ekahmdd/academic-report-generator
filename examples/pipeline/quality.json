@@ -1,0 +1,15 @@
+{
+  "warnings": [
+    "Sumber material-b25648d6dbdd49b4: [perlu diverifikasi]"
+  ],
+  "similarity": {
+    "method": "5-gram",
+    "ratio": 0.0,
+    "matches": [],
+    "scope": "Hanya dibandingkan dengan dokumen unggahan; bukan skor plagiarisme internet."
+  },
+  "provider": "fixture",
+  "draft": true,
+  "review_required": true,
+  "claim_support": "ID bukti diperiksa; dukungan faktual setiap klaim tetap harus ditinjau manusia."
+}

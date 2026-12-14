@@ -1,0 +1,79 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports: ["127.0.0.1:8080:80"]
+    depends_on: [api]
+  api:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+      target: backend
+    ports: ["127.0.0.1:8000:8000"]
+    environment: &backend-env
+      DATABASE_URL: postgresql+psycopg://reports:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db/reports
+      REDIS_URL: redis://redis:6379/0
+      REPORT_API_TOKEN: ${REPORT_API_TOKEN:?Set REPORT_API_TOKEN}
+      RUNNER_TOKEN: ${RUNNER_TOKEN:?Set RUNNER_TOKEN}
+      RUNNER_URL: http://runner:8090
+      CLAMD_HOST: antivirus
+      LLM_MODE: ${LLM_MODE:-live}
+    volumes: ["report-data:/data"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      antivirus: {condition: service_healthy}
+  worker:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+      target: backend
+    command: ["rq", "worker", "reports", "--url", "redis://redis:6379/0"]
+    environment:
+      <<: *backend-env
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    volumes: ["report-data:/data", "./fonts:/usr/share/fonts/truetype/custom:ro"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      antivirus: {condition: service_healthy}
+  runner:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+      target: runner
+    environment:
+      RUNNER_TOKEN: ${RUNNER_TOKEN:?Set RUNNER_TOKEN}
+      SANDBOX_IMAGE: ${SANDBOX_IMAGE:-python:3.12-slim}
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock"]
+  antivirus:
+    image: clamav/clamav:stable
+    volumes: ["clam-data:/var/lib/clamav"]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes: ["redis-data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: reports
+      POSTGRES_DB: reports
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reports"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  report-data:
+  postgres-data:
+  redis-data:
+  clam-data:

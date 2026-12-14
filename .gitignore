@@ -11,3 +11,10 @@ hasil/
 htmlcov/
 work/
 .DS_Store
+data/
+fonts/
+stage2-test-results.xml
+node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/

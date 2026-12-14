@@ -1,6 +1,12 @@
-# Automated Academic Report Generator — Tahap 1
+# Automated Academic Report Generator — Tahap 3
 
-Renderer lokal yang mengubah JSON terstruktur menjadi DOCX dan PDF. Tahap ini **tidak memakai LLM, tidak menjalankan kode, dan belum menyediakan antarmuka web**. Fixture output selalu diberi label agar tidak dianggap sebagai hasil eksperimen.
+Renderer DOCX/PDF dilengkapi pipeline terstruktur, API FastAPI, antrean Redis/RQ, penyimpanan PostgreSQL, pemeriksaan antivirus, dan runner Python dalam container. Antarmuka React berbahasa Indonesia menyediakan form bertahap, editor outline, pratinjau isi/PDF, dan unduhan. Outline harus disetujui sebelum penulisan.
+
+Mulai dari [panduan tahap 2](docs/STAGE2.md). Mode demo memakai fixture yang diberi label; mode live memerlukan konfigurasi API LLM. Hasil laporan selalu draf yang wajib ditinjau.
+
+Untuk UI, baca [panduan tahap 3](docs/STAGE3.md). `docker compose up --build -d` menyediakan web pada `http://localhost:8080` setelah konfigurasi layanan dilengkapi.
+
+Untuk penyiapan Windows, gunakan [panduan lokal](docs/LOCAL_SETUP.md) dan skrip PowerShell yang disediakan. Pengujian stack lokal mencakup antivirus, runner, font, antrean ekspor, dan PDF nyata dengan prosa simulasi.
 
 ## Contoh keluaran
 
